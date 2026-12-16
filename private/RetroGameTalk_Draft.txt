@@ -1,5 +1,5 @@
 PRIVATE DRAFT. DO NOT POST UNTIL EXTERNAL TESTING AND OWNER APPROVAL.
-Upload the approved Gameplay_Forum.gif first; use its attachment ID in the first tag, no title above it. Upload 3-5 authentic PNGs from the gallery. Replace the download placeholder only after public release.
+Upload the approved 12s_15fps.gif first; use its attachment ID in the first tag, no title above it. Upload 3-5 authentic PNGs from the gallery. Replace the download placeholder only after public release.
 
 [ATTACH type="full"]GAMEPLAY_GIF_ATTACHMENT_ID[/ATTACH]
 

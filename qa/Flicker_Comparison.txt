@@ -1,0 +1,36 @@
+ULTIMA: VICE & VIRTUE v1.0 | NATIVE SPRITE FLICKER CHECK
+By RetchERezzed
+
+The user observed party sprite flicker in the first GIF. We compared the
+clean USA ROM AF09AF09, preceding v1.0 EA346B8B and final A5AD2B7F
+using the same QuickerNES core and earned battery starting point.
+Native controller-driven path, same route through Royal City, no runtime
+memory writes. All three reached the same speaker at frame 2639.
+
+Findings:
+- Previous and final ROM frames 2200-2639: 440/440 exact whole-PNG matches.
+- Clean and final whole frames: 174/440 identical. Differences in other
+  areas can reflect the mod's persistent actor and world changes.
+- Party sprite region (48,96)-(132,144) at frames 2595-2600:
+  exact pixel identity on all three ROMs in all six frames. Individual
+  characters blink/disappear across the consecutive frames in clean,
+  previous and final ROMs.
+- After the first TALK input, final and preceding ROM party regions
+  matched 241/241 frames; clean and final matched 215/241.
+  Different dialogue/actor states account for differences in some
+  regions; do not interpret these as a claim of full-screen equality.
+
+Conclusion: The observed party flicker is reproducible in unmodified
+Ultima III and was not introduced by the final reputation update. No
+renderer, sprite asset, or gameplay code was altered in the media pass.
+This is an emulator-based comparative finding, not a claim that all
+hardware/performance cases have been tested. No sprite flicker "fix"
+was attempted because the original behavior and balance are preserved.
+
+New requested GIF: 12 seconds, three real four-second scenes, 15 FPS
+average from every other frame of 30 FPS extraction, 256x240, no
+interpolation. Source 180 sampled frames with identical frames combined
+losslessly by the GIF encoder. Verified exact decoded pixel equality
+and total duration of 12,000ms. Size 411,092 bytes. Third scene is a
+controlled starting wanted save and actual native restitution/custody,
+not a claim of an ordinary playthrough earning that crime anew.

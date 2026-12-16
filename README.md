@@ -4,7 +4,7 @@
 
 A NES ROM hack of Ultima III that expands moral freedom while preserving the original adventure, challenge, and quest requirements.
 
-![Actual v1.0 gameplay: Royal City and earned Honored reputation](media/Ultima_Vice_and_Virtue_v1.0_Gameplay_Forum.gif)
+![Actual v1.0 gameplay: Royal City and earned Honored reputation](media/Ultima_Vice_and_Virtue_v1.0_12s_15fps.gif)
 
 ## Features
 
@@ -26,7 +26,7 @@ Apply only to your own unmodified USA iNES ROM, CRC32 **AF09AF09**. Patched CRC3
 
 The exact final patch passed all 11 native settlement dialogue checks, seven targeted ending/credits replays, 24,608 reaction-machine checks and 43,200 existing regression comparisons. Campaign testing builds on prior segmented, native campaign checkpoints. It was not seven new full playthroughs.
 
-The new gameplay GIF is eight seconds of an uninterrupted controller-driven replay of an earned Honored save. It is sampled from native frames without interpolation or fabricated movement.
+The release GIF is 12 seconds: three continuous four-second native sequences, sampled at 15 FPS from a 30 FPS extraction. Scenes show overworld exploration, earned Honored dialogue, and a controlled wanted-state restitution and custody test. No fabricated movement or interpolation. The same party sprite flicker was reproduced in unmodified Ultima III; see the [comparison note](qa/Flicker_Comparison.txt).
 
 **Physical NES and independent player testing remain outstanding.** Keep this repository private until the owner approves public publication. Do not invite testers or share a link without owner approval.
 
