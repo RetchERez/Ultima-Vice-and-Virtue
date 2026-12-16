@@ -1,0 +1,109 @@
+ULTIMA III: EXODUS NES VISUAL FIXES / ULTIMA: VICE & VIRTUE
+CP18 private visual QA, 2026-12-16
+By RetchERezzed
+
+EXACT OUTPUTS
+Standalone F10336E9; Vice & Virtue 82F76942; clean source AF09AF09.
+Both BPS patches independently reconstructed the exact outputs.
+
+ROOT CAUSE AND FIX
+The CP17 preview contained actual terrain corruption at native frame 1868.
+Instrumenting the original video queue identified 17 visible-line completions
+in 123 samples. Four-screen remapping added per-command cost. Six native
+queue ceilings were reduced from 0x60 to 0x20 and five animation-active
+ceilings from 0x20 to 0x14. The intermediate 0x28 build still overran on
+certain town dialogues. CP18 uses the tighter validated thresholds.
+Tradeoff: window drawing and some redraws take longer. This is a renderer
+change, not a balance or story change. Native timing is not identical.
+
+FRAME COMPARISON
+Compare adjacent native frames outside the right-hand menu while stationary.
+CP17 north max 15777 pixels, south max 16630. CP18 north/menu 436 and
+south/status 312. Both routes were native controller traversal from an
+earned battery. No GIF/image manipulation: 180 frames (every fourth 60Hz
+source frame, equivalent to skipping every other 30Hz frame), exactly 12
+seconds, 493473 bytes; decoded frames pixel-identical to captured sources.
+
+DUNGEON
+Native QuickNES map gem and 55 MP Cleric MAP spell, both builds, controlled
+inventory. Before/after same-facing dungeon viewport pixel-identical. All
+15 ladder sprite records restored; gem count 3 to 2, MP 60 to 5.
+Mesen verified Gem return, stable display and subsequent native turn.
+Pre-render scanline -1 dot <240 is before horizontal scroll transfer.
+A stricter audit counting all pre-render as late flagged valid dungeon
+rendering; reran both with conservative dot-240 cutoff, zero missed deadlines.
+
+MESEN AUDIT
+38 successful runs including duplicate retries and two alternative dungeon
+timing audits; at least 193250 sampled rendering-enabled NMI completions
+across these successful runs. One late frame immediately after loading a
+legacy emulator save state in Dawn; old emulator states are unsupported.
+No visible-line late completion on subsequent native execution in these runs.
+8 ending routes (seven mod histories + original standalone) completed all
+168 native credit lines each. Four mod histories were controlled-history
+fixtures; three were earned native routes. Report returned to camp and saved
+on native alternate routes in two retries. Wanted map 10 is position-only
+adjacency after native entry. The Dawn state import is not a fresh entry test.
+
+SUCCESSFUL RUNS
+dawn_earned: exit 0; sampled lower bound 1000
+distrust: exit 0; sampled lower bound 2000
+dungeon_cutoff_standalone: exit 0; sampled lower bound 2000
+dungeon_cutoff_vice: exit 0; sampled lower bound 2000
+dungeon_standalone: exit 0; sampled lower bound 2000
+dungeon_vice: exit 0; sampled lower bound 2000
+end_benevolent_controlled: exit 0; sampled lower bound 17500; credit lines 168
+end_civilian_controlled: exit 0; sampled lower bound 17500; credit lines 168
+end_max_controlled: exit 0; sampled lower bound 17500; credit lines 168
+end_neutral_controlled: exit 0; sampled lower bound 17500; credit lines 168
+fawn_accept_retry: exit 0; sampled lower bound 1250
+food_no: exit 0; sampled lower bound 1500
+food_yes: exit 0; sampled lower bound 1750
+funded_pardon_survivor_ending_ordinary: exit 0; sampled lower bound 17500; credit lines 168
+gold_no: exit 0; sampled lower bound 1500
+gold_yes: exit 0; sampled lower bound 1750
+local_loss: exit 0; sampled lower bound 1500
+mixed: exit 0; sampled lower bound 4000
+montor_accept: exit 0; sampled lower bound 1500
+neutral: exit 0; sampled lower bound 1250
+react_01: exit 0; sampled lower bound 1000
+react_04: exit 0; sampled lower bound 750
+react_05: exit 0; sampled lower bound 750
+react_06: exit 0; sampled lower bound 2000
+react_07: exit 0; sampled lower bound 1500
+react_0a: exit 0; sampled lower bound 1500
+react_0b: exit 0; sampled lower bound 2500
+react_0d_retry: exit 0; sampled lower bound 1750
+react_11: exit 0; sampled lower bound 1250
+react_12: exit 0; sampled lower bound 1250
+report_delay30: exit 0; sampled lower bound 4250
+report_delay90: exit 0; sampled lower bound 4500
+royal_ending_ordinary: exit 0; sampled lower bound 17500; credit lines 168
+royal_loss: exit 0; sampled lower bound 1000
+standalone_ending: exit 0; sampled lower bound 17500; credit lines 168
+theft_cp10y_ending_ordinary: exit 0; sampled lower bound 17750; credit lines 168
+wanted_05: exit 0; sampled lower bound 750
+wanted_0a_targeted: exit 0; sampled lower bound 1250
+
+NON-PASS / RETRIES (not treated as success)
+benevolent_force_camp0: exit 124
+pardoned_food_buy1: exit 3
+report: exit 2
+wanted12_input4: exit 2
+wanted12_input5: exit 2
+wanted12_input6: exit 2
+wanted12_npc5: exit 2
+wanted12_npc6: exit 2
+wanted12_npc7: exit 2
+wanted_12_targeted: exit 2
+
+The report first attempt hit an ordinary hostile encounter; both alternate
+routes passed. Wanted map 18 targeted menu automation timed out; map 10
+targeted dialogue passed. Exact custody walkthroughs encountered guards
+and native combat before entering the custody window. Long combat/camp
+automation exercised combat menus and timed out. Food purchase was not
+confirmed on the exact build. Shop, full custody, all arbitrary menus,
+physical hardware and independent human enjoyment remain QA limitations.
+Existing standard IPS unaffected and kept as fallback.
+Standalone v1.0 is private emulator playtest; main visual edition is private
+QA candidate. Do not publish yet. No ROM, BIOS or emulator distributed.
