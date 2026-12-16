@@ -1,0 +1,115 @@
+ULTIMA: VICE & VIRTUE / STANDALONE SCROLL & FLICKER FIX
+CP17 PRIVATE v1.0 FINAL EMULATOR QA
+2026-12-16
+By RetchERezzed
+
+VERSIONS
+Clean headered USA NES ROM CRC32 AF09AF09.
+Vice & Virtue visual-enhanced CRC32 03F03261 (524304 bytes).
+Standalone visual fix CRC32 70046DCA (524304 bytes).
+Both BPS files reconstructed the exact tested output independently.
+The preceding standard Vice & Virtue IPS CRC32 A5AD2B7F is retained
+as an alternative to the expanded mapper edition. Do not stack patches.
+
+VICE & VIRTUE FINAL RETEST
+25 normal native regression cases passed in Mesen 2.1.1:
+dawn_earned: PASS
+distrust: PASS
+fawn_accept: PASS
+food_no: PASS
+food_yes: PASS
+gold_no: PASS
+gold_yes: PASS
+local_loss: PASS
+mixed: PASS
+montor_accept: PASS
+neutral: PASS
+react_01: PASS
+react_04: PASS
+react_05: PASS
+react_06: PASS
+react_07: PASS
+react_0a: PASS
+react_0b: PASS
+react_0d: PASS
+react_11: PASS
+react_12: PASS
+report: PASS
+royal_loss: PASS
+wanted_05: PASS
+wanted_0a: PASS
+
+The wanted-town (#18) navigation was intercepted by hostile combat.
+The separate targeted position-only test entered the real town, placed
+the party adjacent to an eligible ordinary citizen, then used real TALK.
+It verified the original clue, wanted response, marker/pointer cleanup,
+and unchanged persistent ledger, gold and XP. This is not a native
+full walking-route pass. Previous standard build had passed that route.
+No law, reputation, story, quest, or battle code was changed by CP17.
+
+SEVEN ENDING HISTORY CASES
+Three already earned native altar checkpoints replayed the four Card
+puzzle, timed castle escape, epilogue and all 168 credit lines:
+funded_pardon_survivor_ending_ordinary: NATIVE CREDIT TERMINAL 16969 168
+royal_ending_ordinary: NATIVE CREDIT TERMINAL 17074 168
+theft_cp10y_ending_ordinary: NATIVE CREDIT TERMINAL 17292 168
+
+Four additional controlled-history replay cases used the real altar
+checkpoint and only substituted the history record obtained from the
+corresponding previously earned battery. These traversed the native
+Cards, castle escape, correct epilogue pages and all 168 credit lines.
+They are not uninterrupted campaigns or independently re-earned
+histories on this renderer:
+end_benevolent_controlled: NATIVE CREDIT TERMINAL 17058 168
+end_civilian_controlled: NATIVE CREDIT TERMINAL 17038 168
+end_max_controlled: NATIVE CREDIT TERMINAL 17038 168
+end_neutral_controlled: NATIVE CREDIT TERMINAL 17038 168
+
+STANDALONE NATIVE ENDING
+Original native four correct Cards, timed escape, original ending and
+168/168 credits all passed from a genuine prior native altar checkpoint.
+
+SCROLLING / SPRITE TESTS
+QuickNES, same genuine battery: both final builds traveled six tiles
+north and six south with actual controller input and no runtime memory
+writes. For the first full 16-pixel transition in each route, all 15
+intermediate frames in each build had zero mismatched top/bottom edge
+pixels vs spatially shifted reference images (60 intermediate frames
+total). Subsequent raw pixel comparisons are not clean metrics because
+animated tile phases, overlays, and moving actors differ; no universal
+all-map, all-frame claim is made. Native town traversal also passed.
+Extended sprite limit: standalone 1/730 source/draw sampling frames
+with missing party quadrants; visual-enhanced 1/651, during initialization.
+These are sampled counts, not a whole-game flicker rate. Physical NES
+retains an eight-sprite-per-scanline cap. Four-screen mapper support and
+extended/unlimited sprite setting are recommended for the full visual fix.
+The renderer preparation makes native walking slower than the standard
+edition; the timed final castle escape excludes preparation frames.
+
+DUNGEON MAP REGRESSION
+QuickNES controller-only fixtures using controlled inventory:
+Original Gem and MAP spell both lost 15 visible ladder object sprites
+when closing map. Final two builds restore all 15. Both consecutive Gem
+uses preserve the entire visible screen and decrement Gem count 3->2->1.
+55-MP MAP spell preserves dungeon viewport pixels, consumes exactly 55
+MP (60->5) and does not consume a Gem. Mesen independently confirmed
+Gem display, closure, native full-redraw path and subsequent turn.
+Map UI deliberately hides dungeon sprites while map is open.
+17 bytes changed in the native dungeon routine; no copied external
+ROM-hack code.
+
+GAMEPLAY MEDIA
+Standalone 12.000 s GIF, three 4-second scenes, 180 frames at 15 fps
+sampled every fourth 60 Hz native frame (every alternate 30 Hz source
+frame). 256x240, 371070 bytes. Every decoded GIF frame was verified
+pixel-identical to its current-ROM captured source frame. No fabricated
+gameplay or interpolation.
+
+LIMITATIONS / RELEASE DECISION
+Private emulator editions, no public publication. Previous standard
+edition is preserved. New build no uninterrupted new-game-to-credits
+replay across all variants; checkpoint and controlled tests are
+explicitly identified. Independent player enjoyment and physical
+cartridge compatibility remain unverified. Old emulator save states
+are incompatible; back up native battery saves. No ROM, BIOS, emulation
+core or proprietary standalone artwork/music is included in release ZIPs.

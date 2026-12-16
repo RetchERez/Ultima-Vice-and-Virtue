@@ -16,7 +16,13 @@ A NES ROM hack of Ultima III that expands moral freedom while preserving the ori
 - History-dependent epilogues and optional aid acknowledgment.
 - Original native clues, quest progression, combat balance and service prices retained.
 
-## Private test download
+## Private visual-enhanced emulator edition (CP17)
+
+[Visual-enhanced v1.0 BPS patch and readme](release/Ultima_Vice_and_Virtue_v1.0_Visual_Enhanced.zip) | [Final QA report](qa/Ultima_Vice_and_Virtue_v1.0_Visual_Enhanced_QA.txt)
+
+Adds four-screen terrain scrolling, reduced whole-actor sprite blanking, and repairs dungeon objects after closing a Gem or Cleric MAP view. Output CRC32 **03F03261**. Requires MMC3/mapper 4 with four-screen support and extended sprite limit; walking is slower, old emulator states are incompatible, and actual NES hardware is unverified. All seven ending history cases completed the native final castle and credits (three earned checkpoints and four controlled-history cases). The standard IPS below remains a fallback. Do not stack them.
+
+## Private standard edition download
 
 [IPS patch and readme](release/Ultima_Vice_and_Virtue_v1.0_Final.zip) | [12 native screenshots](media/Ultima_Vice_and_Virtue_v1.0_Final_Screenshots.zip) | [QA evidence and testing guide](qa/Ultima_Vice_and_Virtue_v1.0_QA_and_Playtest.zip)
 
