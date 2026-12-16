@@ -1,0 +1,42 @@
+ULTIMA: VICE & VIRTUE v1.0 | PRIVATE QA
+By RetchERezzed
+
+Do not redistribute this build or the private repository.
+Verify patched CRC32 A5AD2B7F. Back up saves, start fresh.
+The accompanying QA archive contains the hardware and human playtest checklist.
+
+Tester (optional alias):
+Emulator/version or NES hardware and flashcart/firmware:
+Patched CRC32:
+Fresh game or in-game save:
+Approximate time played:
+Party composition (optional):
+
+[ ] Title appears correctly.
+[ ] Neutral conversation still supplies original clues.
+[ ] Aid cost and acceptance/decline are clear.
+[ ] Earned reputation changes NPC dialogue in that town.
+[ ] Other settlements retain separate standing.
+[ ] Crime carries a meaningful consequence.
+[ ] Available restitution clears law, not recorded deaths.
+[ ] Camp supplies, recovery, advancement, save and appropriate lore remain usable.
+[ ] Save persists through cold boot or physical power cycle.
+[ ] Main adventure remains engaging and understandable.
+[ ] Late-game ritual and escape work if reached.
+
+What was enjoyable?
+What felt confusing, tedious, or disproportionately punishing?
+Did you understand local law and local goodwill without a guide?
+Did the optional dialogue interrupt your flow?
+Did the game still feel like Ultima III?
+
+For each problem:
+- Exact location / NPC / action:
+- Expected result:
+- Observed result:
+- Reproducibility:
+- Screenshot (if available):
+- Did it block further progress?
+
+Test outcome: PASS / BUG FOUND / NOT TESTED
+Do not mark untested items as passed.

@@ -1,2 +1,35 @@
-# Ultima-Vice-and-Virtue
-Ultima: Vice &amp; Virtue v1.0 | Private release testing. IPS patch only.
+# Ultima: Vice & Virtue v1.0
+
+**By RetchERezzed | Private test release**
+
+A NES ROM hack of Ultima III that expands moral freedom while preserving the original adventure, challenge, and quest requirements.
+
+![Actual v1.0 gameplay: Royal City and earned Honored reputation](media/Ultima_Vice_and_Virtue_v1.0_Gameplay_Forum.gif)
+
+## Features
+
+- Local reputation in all 11 settlements, with 141 eligible ordinary adult NPC source slots.
+- Welcomed, Respected and Honored goodwill ranks; distrust and wanted responses.
+- Persistent civilian and royal deaths, local law, restitution and consequences.
+- Voluntary food, relief and regional protection deeds.
+- A permanent independent campsite for supplies, recovery, advancement, saving and quest support.
+- History-dependent epilogues and optional aid acknowledgment.
+- Original native clues, quest progression, combat balance and service prices retained.
+
+## Private test download
+
+[IPS patch and readme](release/Ultima_Vice_and_Virtue_v1.0_Final.zip) | [12 native screenshots](media/Ultima_Vice_and_Virtue_v1.0_Final_Screenshots.zip) | [QA evidence and testing guide](qa/Ultima_Vice_and_Virtue_v1.0_QA_and_Playtest.zip)
+
+Apply only to your own unmodified USA iNES ROM, CRC32 **AF09AF09**. Patched CRC32: **A5AD2B7F**. Use a fresh game and back up any existing saves. Do not stack patches or use mismatched emulator states.
+
+## Private testing status
+
+The exact final patch passed all 11 native settlement dialogue checks, seven targeted ending/credits replays, 24,608 reaction-machine checks and 43,200 existing regression comparisons. Campaign testing builds on prior segmented, native campaign checkpoints. It was not seven new full playthroughs.
+
+The new gameplay GIF is eight seconds of an uninterrupted controller-driven replay of an earned Honored save. It is sampled from native frames without interpolation or fabricated movement.
+
+**Physical NES and independent player testing remain outstanding.** Keep this repository private until the owner approves public publication. Do not invite testers or share a link without owner approval.
+
+[Full readme](Readme.txt) | [Checksums](SHA256SUMS.txt) | [Private playtest response form](qa/Tester_Feedback.txt)
+
+Unofficial fan project. No ROM, BIOS, emulator, or standalone proprietary assets are provided.
