@@ -1,5 +1,5 @@
 ULTIMA: VICE & VIRTUE / STANDALONE SCROLL & FLICKER FIX
-CP17 PRIVATE v1.0 FINAL EMULATOR QA
+CP17 v1.0 FINAL EMULATOR QA
 2026-12-16
 By RetchERezzed
 
@@ -106,7 +106,7 @@ pixel-identical to its current-ROM captured source frame. No fabricated
 gameplay or interpolation.
 
 LIMITATIONS / RELEASE DECISION
-Private emulator editions, no public publication. Previous standard
+Emulator editions. Previous standard
 edition is preserved. New build no uninterrupted new-game-to-credits
 replay across all variants; checkpoint and controlled tests are
 explicitly identified. Independent player enjoyment and physical

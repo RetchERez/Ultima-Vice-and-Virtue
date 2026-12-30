@@ -1,5 +1,5 @@
 ULTIMA III: EXODUS NES VISUAL FIXES / ULTIMA: VICE & VIRTUE
-CP18 private visual QA, 2026-12-16
+CP18 visual QA, 2026-12-16
 By RetchERezzed
 
 EXACT OUTPUTS
@@ -105,5 +105,5 @@ automation exercised combat menus and timed out. Food purchase was not
 confirmed on the exact build. Shop, full custody, all arbitrary menus,
 physical hardware and independent human enjoyment remain QA limitations.
 Existing standard IPS unaffected and kept as fallback.
-Standalone v1.0 is private emulator playtest; main visual edition is private
+Standalone v1.0 is emulator playtest; main visual edition is 
 QA candidate. Do not publish yet. No ROM, BIOS or emulator distributed.
